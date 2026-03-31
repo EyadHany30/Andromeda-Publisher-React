@@ -7,7 +7,6 @@ This is the third iteration of the project, following the [HTML version](https:/
 ---
 
 ## 🌐 Live Site
-
 [andromedapublisher.org](https://andromedapublisher.org)
 
 ---
@@ -27,65 +26,67 @@ npm install
 # Start development server
 npm start
 
+# Build for production
+npm run build
+```
 
 ---
 
 ## 📁 Project Structure
 
 ```
-
-src/
-├── App.jsx # Root component — routes generated from data
-├── index.js
-├── index.css # Tailwind directives + global styles
+andromeda-react/
+├── public/
+│   ├── index.html
+│   ├── .htaccess                        # SPA routing + security headers for Apache/cPanel
+│   ├── contact_handler.php              # Server-side form handler with smart email routing
+│   ├── assets/                          # Images, logos, journals, books, conferences
+│   └── files/                           # Downloadable templates and proposals
 │
-├── components/
-│ ├── Navbar.jsx # Responsive navbar with mobile accordions
-│ ├── Footer.jsx
-│ ├── BackToTop.jsx # Scroll-to-top button with visibility state
-│ ├── PaperItem.jsx # Reusable paper card with expandable abstract
-│ ├── ProceedingDetail.jsx # Single component powering all 5 proceeding routes
-│ └── ProceedingSidebar.jsx # Auto-highlights active proceeding via useLocation
-│
-├── data/
-│ ├── journals.js # Journal data + journalLinks for navbar
-│ ├── books.js
-│ ├── conferences.js # Full list + featuredConferences for home page
-│ ├── home.js # News slides, stats, academic services, nav services
-│ ├── proceedings.js # Proceeding cards + imports all papers → single source of truth
-│ └── proceeding_data/
-│ ├── bsm2025.js
-│ ├── bsm2023.js
-│ ├── bsm2021.js
-│ ├── nudm2020.js
-│ └── bsm2017.js
-│
-├── hooks/
-│ ├── useScrollToTop.js # Scrolls to top on every route change
-│ ├── useHashScroll.js # Smooth scrolls to hash anchors after navigation
-│ └── statItem.js # Animated counter component with IntersectionObserver
-│
-└── pages/
-├── Home.jsx
-├── About.jsx
-├── Journals.jsx
-├── Books.jsx
-├── Conference.jsx
-├── Proceeding.jsx # Lists all proceedings from data/proceedings.js
-├── Contact.jsx
-├── ForAuthors.jsx
-├── Rights.jsx
-├── Career.jsx
-└── NotFound.jsx # 404 fallback page
-
-public/
-├── index.html
-├── .htaccess # SPA routing + security headers for Apache/cPanel
-├── contact_handler.php # Server-side form handler with smart email routing
-├── assets/ # Images, logos, journals, books, conferences
-└── files/ # Downloadable templates and proposals
-
-````
+└── src/
+    ├── App.jsx                          # Root — routes generated from proceedings data
+    ├── index.js
+    ├── index.css                        # Tailwind directives + global styles
+    │
+    ├── components/
+    │   ├── Navbar.jsx                   # Responsive navbar with mobile accordions
+    │   ├── Footer.jsx
+    │   ├── BackToTop.jsx                # Scroll-to-top button with visibility state
+    │   ├── PaperItem.jsx                # Reusable paper card with expandable abstract
+    │   ├── ProceedingDetail.jsx         # Single component powering all 5 proceeding routes
+    │   └── ProceedingSidebar.jsx        # Auto-highlights active proceeding via useLocation
+    │
+    ├── data/
+    │   ├── journals.js                  # Journal data + journalLinks for navbar
+    │   ├── books.js
+    │   ├── conferences.js               # Full list + featuredConferences for home page
+    │   ├── home.js                      # News slides, stats, academic services, nav services
+    │   ├── proceedings.js               # Single source of truth — cards + papers combined
+    │   └── proceeding_data/
+    │       ├── bsm2025.js
+    │       ├── bsm2023.js
+    │       ├── bsm2021.js
+    │       ├── nudm2020.js
+    │       └── bsm2017.js
+    │
+    ├── hooks/
+    │   ├── useScrollToTop.js            # Scrolls to top on every route change
+    │   ├── useHashScroll.js             # Smooth scrolls to hash anchors after navigation
+    │   └── statItem.js                  # Animated counter with IntersectionObserver
+    │
+    └── pages/
+        ├── Home.jsx
+        ├── About.jsx
+        ├── Journals.jsx
+        ├── Books.jsx
+        ├── Conference.jsx
+        ├── Proceeding.jsx               # Lists all proceedings from data/proceedings.js
+        ├── Contact.jsx
+        ├── ForAuthors.jsx
+        ├── Rights.jsx
+        ├── Career.jsx
+        └── NotFound.jsx                 # 404 fallback page
+```
 
 ---
 
@@ -104,7 +105,7 @@ public/
     element={<ProceedingDetail title={title} papers={papers} />}
   />
 ))}
-````
+```
 
 **Centralized data layer**
 
@@ -112,12 +113,12 @@ All content lives in `src/data/` — no hardcoded arrays in JSX files. `proceedi
 
 ```js
 // proceedings.js imports papers and combines everything
-import { papers as bsm2025Papers } from "./proceeding_data/bsm2025";
+import { papers as bsm2025Papers } from './proceeding_data/bsm2025';
 
 export const proceedings = [
   {
-    to: "/proceeding/bsm2025",
-    title: "Beyond Standard Model...",
+    to: '/proceeding/bsm2025',
+    title: 'Beyond Standard Model...',
     papers: bsm2025Papers,
     // ...
   },
@@ -164,11 +165,11 @@ export const proceedings = [
 
 ## 🔄 Project Evolution
 
-| Version           | Stack               | Repo                                                                       |
-| ----------------- | ------------------- | -------------------------------------------------------------------------- |
-| v1 — Static       | HTML, CSS, JS       | [andromeda-html](https://github.com/EyadHany30/Andromeda-Publisher-HTML)   |
-| v2 — Dynamic      | PHP, Apache         | [andromeda-php](https://github.com/EyadHany30/Andromeda-Publisher-PHP)     |
-| v3 — SPA _(this)_ | React, Tailwind CSS | [andromeda-react](https://github.com/EyadHany30/Andromeda-Publisher-React) |
+| Version | Stack | Repo |
+|---------|-------|------|
+| v1 — Static | HTML, CSS, JS | [andromeda-html](https://github.com/EyadHany30/Andromeda-Publisher-HTML) |
+| v2 — Dynamic | PHP, Apache | [andromeda-php](https://github.com/EyadHany30/Andromeda-Publisher-PHP) |
+| v3 — SPA *(this)* | React, Tailwind CSS | [andromeda-react](https://github.com/EyadHany30/Andromeda-Publisher-React) |
 
 ---
 
