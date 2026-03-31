@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: "Poppins", "DM Sans", sans-serif;
+    color: #1a1a2e;
+    background: #fff;
+  }
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+  img {
+    max-width: 100%;
+    display: block;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-block bg-[#750000] text-white px-6 py-3 rounded font-semibold text-lg transition-all duration-300 hover:bg-[#5a0000] hover:-translate-y-0.5 hover:shadow-lg;
+  }
+  .section-divider {
+    @apply h-px bg-gray-200 my-0;
+  }
+  .container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .section-title {
+    @apply text-3xl font-bold text-[#1a1a2e] relative pb-4 mb-8;
+  }
+  .section-title::after {
+    content: "";
+    @apply absolute bottom-0 left-0 w-16 h-1 bg-[#750000] rounded;
+  }
+}
+
+/* ── Navbar ── */
+.header-top {
+  @apply sticky top-0 z-50 bg-white shadow-sm;
+}
+
+/* ── Hero ── */
+.hero-slide-img {
+  @apply w-full h-full object-cover;
+}
+
+/* ── Journals carousel ── */
+.journals-carousel__item:hover .journals-carousel__content {
+  opacity: 1;
+  transform: translateY(0);
+}
+.journals-carousel__content {
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* ── Conference card hover ── */
+.conference-card .conference-image img {
+  transition: transform 0.4s ease;
+}
+.conference-card:hover .conference-image img {
+  transform: scale(1.05);
+}
+
+/* ── Stats counter ── */
+.stat-number {
+  @apply text-5xl font-bold text-[#750000];
+}
+
+/* ── Footer ── */
+.social-link {
+  @apply w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white transition-all duration-300 hover:bg-[#750000] hover:-translate-y-0.5;
+}
+
+/* ── Form status ── */
+.form-status {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+/* ── Sidebar ── */
+.sidebar-item {
+  @apply block px-4 py-3 border-b border-gray-200 text-[#1a1a2e] font-medium transition-colors duration-200 hover:text-[#750000] hover:bg-gray-50;
+}
+.sidebar-item.active {
+  @apply text-[#750000] bg-red-50 border-l-4 border-l-[#750000];
+}
+
+/* ── Dropdown animation ── */
+.dropdown-menu {
+  display: none;
+}
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
